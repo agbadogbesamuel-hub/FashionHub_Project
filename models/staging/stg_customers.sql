@@ -28,6 +28,9 @@ with_country_info AS (
     LEFT JOIN {{ ref('countries') }} c
         ON s.country_input = c.country_code
         OR s.country_input = UPPER(c.country_name)
+        -- Gestion des cas spécifiques comme 'Bénin' (accents) ou 'USA'
+        OR (s.country_input IN ('BÉNIN', 'BJ') AND c.country_code = 'BJ')
+        OR (s.country_input IN ('USA', 'US', 'UNITED STATES') AND c.country_code = 'US')
 ),
 
 phone_reconstruction AS (
@@ -43,13 +46,15 @@ final_cleaning AS (
         customer_id,
         customer_name,
         /* Email */
-        CASE 
+        CASE
+            WHEN email NOT LIKE '%@%' OR LENGTH(email) < 5 THEN NULL
             WHEN email LIKE '%gmial.com' THEN REPLACE(email, 'gmial.com', 'gmail.com')
-            WHEN email NOT LIKE '%@%' THEN NULL 
-            ELSE email 
+            WHEN email LIKE '%yaho.fr'  THEN REPLACE(email, 'yaho.fr', 'yahoo.fr')
+            WHEN email LIKE '%hotmai.com' THEN REPLACE(email, 'hotmai.com', 'hotmail.com')
+            ELSE email
         END AS email,
 
-        /* TELEPHONE INTELLIGENT */
+        -- TELEPHONE
         CASE
             WHEN phone_digits IS NULL OR phone_digits = '' THEN NULL
             -- Si on a trouvé le pays, on force le bon code pays + les 9 derniers chiffres
@@ -59,7 +64,10 @@ final_cleaning AS (
         END AS telephone,
 
         COALESCE(country_name, 'Unknown') AS country,
-        signup_date,
+        CASE
+            WHEN signup_date > CURRENT_DATE() THEN NULL
+            ELSE signup_date
+        END AS signup_date,
         _ingested_at
     FROM phone_reconstruction
 )
