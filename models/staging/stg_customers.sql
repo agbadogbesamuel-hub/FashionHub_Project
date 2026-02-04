@@ -70,6 +70,24 @@ final_cleaning AS (
         END AS signup_date,
         _ingested_at
     FROM phone_reconstruction
+),
+deduplicated AS (
+    SELECT 
+        *,
+        ROW_NUMBER() OVER (
+            PARTITION BY email 
+            ORDER BY signup_date DESC, _ingested_at DESC
+        ) as row_num
+    FROM final_cleaning
+    WHERE email IS NOT NULL 
 )
 
-SELECT * FROM final_cleaning WHERE customer_id IS NOT NULL
+SELECT 
+    customer_id,
+    customer_name,
+    email,
+    telephone,
+    country,
+    signup_date,
+    _ingested_at
+FROM deduplicated
