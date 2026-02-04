@@ -1,0 +1,71 @@
+version: 2
+
+models:
+
+  - name: stg_customers
+    description: "Clients nettoyés (staging, permissif)"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+      - name: email
+        description: "Email nettoyé, peut être NULL en staging"
+
+      - name: signup_date
+        description: "Date d'inscription (peut être NULL)"
+
+  - name: stg_products
+    description: "Produits nettoyés"
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+      - name: unit_price
+        description: "Prix unitaire positif ou NULL"
+
+  - name: stg_orders
+    description: "Commandes nettoyées"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+      - name: order_amount
+        description: "Montant commande (>=0 ou NULL)"
+
+  - name: stg_order_items
+    description: "Lignes de commandes"
+    columns:
+      - name: line_amount
+        description: "Montant ligne calculé"
+
+  - name: stg_clickstream_events
+    description: "Événements web"
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+
+      - name: event_type
+        tests:
+          - accepted_values:
+              values: ['page_view', 'product_view', 'add_to_cart', 'purchase', 'search']
+
+  - name: stg_reviews
+    description: "Avis clients"
+    columns:
+      - name: review_id
+        tests:
+          - unique
+          - not_null
+
+      - name: rating
+        tests:
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]

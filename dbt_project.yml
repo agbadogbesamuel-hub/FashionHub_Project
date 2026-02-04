@@ -1,14 +1,9 @@
-# =====================================================================
-# dbt_project.yml - FashionHub Analytics Platform
-# =====================================================================
-name: 'fashionhub_dbt'
+name: 'fashionhub_project'
 version: '1.0.0'
 config-version: 2
 
-# Profil de connexion (doit correspondre à ton ~/.dbt/profiles.yml)
-profile: 'fashionhub_dbt'
+profile: 'fashionhub_project'
 
-# Chemins des différents composants
 model-paths: ["models"]
 analysis-paths: ["analyses"]
 test-paths: ["tests"]
@@ -16,44 +11,22 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
-# Dossier de sortie (ne pas versionner)
 target-path: "target"
-clean-targets:
-  - "target"
-  - "dbt_packages"
+clean-targets: ["target", "dbt_packages"]
 
-# Variables globales utiles (accessibles dans tous les modèles via {{ var('...') }} )
 vars:
   current_date: "{{ current_timestamp() }}"
-  default_schema_staging: STAGING
-  default_schema_marts: MARTS
-  default_schema_analytics: ANALYTICS
 
-# Configuration par dossier / type de modèle
 models:
-  fashionhub_dbt:
-    # Tous les modèles dans models/staging/ → deviennent des vues dans STAGING
+  fashionhub_project:
     staging:
       +materialized: view
-      +schema: "{{ var('default_schema_staging') }}"
-      +database: FASHIONHUB_DB
-      +tags: ['staging', 'daily']
+      +tags: ['staging']
 
-    # Tous les modèles dans models/marts/ → tables persistantes dans MARTS
     marts:
       +materialized: table
-      +schema: "{{ var('default_schema_marts') }}"
-      +database: FASHIONHUB_DB
-      +tags: ['marts', 'core']
+      +tags: ['marts']
 
-    # Modèles de reporting / dashboards → vues dans ANALYTICS
     reports:
       +materialized: view
-      +schema: "{{ var('default_schema_analytics') }}"
-      +database: FASHIONHUB_DB
-      +tags: ['reports', 'bi']
-
-    # Exemple pour un dossier seeds (si tu en ajoutes plus tard)
-    seeds:
-      +schema: STAGING
-      +materialized: table
+      +tags: ['reports']

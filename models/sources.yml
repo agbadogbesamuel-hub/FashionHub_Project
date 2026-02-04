@@ -10,3 +10,4 @@ sources:
       - name: ORDER_ITEMS
       - name: PRODUCTS
       - name: CLICKSTREAM_EVENTS
+      - name: PRODUCT_REVIEWS
