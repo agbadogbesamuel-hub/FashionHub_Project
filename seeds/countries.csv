@@ -1,0 +1,14 @@
+country_code,country_name,region,phone_code
+BJ,Benin,Africa,229
+NG,Nigeria,Africa,234
+SN,Senegal,Africa,221
+MA,Morocco,Africa,212
+FR,France,Europe,33
+DE,Germany,Europe,49
+GB,United Kingdom,Europe,44
+ES,Spain,Europe,34
+US,United States,North America,1
+CA,Canada,North America,1
+BR,Brazil,South America,55
+CN,China,Asia,86
+JP,Japan,Asia,81

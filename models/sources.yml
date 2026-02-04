@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw_data
+    database: FASHIONHUB_DB
+    schema: RAW_DATA
+    tables:
+      - name: CUSTOMERS
+      - name: ORDERS
+      - name: ORDER_ITEMS
+      - name: PRODUCTS
+      - name: CLICKSTREAM_EVENTS
+      - name: PRODUCT_REVIEWS

@@ -1,0 +1,32 @@
+name: 'fashionhub_project'
+version: '1.0.0'
+config-version: 2
+
+profile: 'fashionhub_project'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  current_date: "{{ current_timestamp() }}"
+
+models:
+  fashionhub_project:
+    staging:
+      +materialized: view
+      +tags: ['staging']
+
+    marts:
+      +materialized: table
+      +tags: ['marts']
+
+    reports:
+      +materialized: view
+      +tags: ['reports']
