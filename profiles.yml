@@ -9,5 +9,4 @@ fashionhub_project:
       role: ACCOUNTADMIN                    # ou ton rôle
       database: FASHIONHUB_DB
       warehouse: WH_TRANSFORMATION
-      schema: STAGING
       threads: 6

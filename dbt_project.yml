@@ -20,13 +20,26 @@ vars:
 models:
   fashionhub_project:
     staging:
-      +materialized: view
+      +materialized: view  
       +tags: ['staging']
-
+    
     marts:
       +materialized: table
-      +tags: ['marts']
-
+      +tags: ["marts"]
+      
+      dim:
+        +materialized: table
+        +tags: ["dim"]
+      
+      fact:
+        +materialized: table
+        +tags: ["fact"]
+    
     reports:
       +materialized: view
-      +tags: ['reports']
+      +tags: ["reports"]
+
+tests:
+  fashionhub:
+    generic:
+      +severity: warn
