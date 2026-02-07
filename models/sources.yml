@@ -11,6 +11,7 @@ sources:
       - name: PRODUCTS
       - name: CLICKSTREAM_EVENTS
       - name: PRODUCT_REVIEWS
+      - name: API_LOGS
       - name: SUPPLIERS_XML
         description: "Données fournisseurs en XML via Snowpipe"
         columns:
