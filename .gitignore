@@ -1,5 +1,54 @@
-# you shouldn't commit these into source control
-# these are the default directory names, adjust/add to fit your needs
 target/
 dbt_packages/
+logs/
+# Environnements virtuels Python
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Packages Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Dossiers de données lourds
+dbt/
+output/
+target/
 logs/
