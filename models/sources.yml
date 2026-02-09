@@ -11,3 +11,15 @@ sources:
       - name: PRODUCTS
       - name: CLICKSTREAM_EVENTS
       - name: PRODUCT_REVIEWS
+      - name: API_LOGS
+      - name: SUPPLIERS_XML
+        description: "Données fournisseurs en XML via Snowpipe"
+        columns:
+          - name: supplier_xml
+            description: "Données XML brutes au format VARIANT"
+          - name: _ingested_at
+            description: "Timestamp d'ingestion"
+          - name: _file_name
+            description: "Nom du fichier source"
+      - name: DAILY_METRICS_PARQUET
+        description: "Métriques journalières en Parquet via Snowpipe"
