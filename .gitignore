@@ -52,3 +52,7 @@ dbt/
 output/
 target/
 logs/
+
+# Identifiants dbt - ne jamais publier
+profiles.yml
+.env
