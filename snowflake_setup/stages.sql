@@ -11,7 +11,7 @@ CREATE OR REPLACE STORAGE INTEGRATION FASHIONHUB_S3_INTEGRATION
     TYPE                        = EXTERNAL_STAGE
     STORAGE_PROVIDER            = 'S3'
     ENABLED                     = TRUE
-    STORAGE_AWS_ROLE_ARN        = 'arn:aws:iam::525610232789:role/fashionhub-snowflakedbt-access-role'
+    STORAGE_AWS_ROLE_ARN        = 'arn:aws:iam::<AWS_ACCOUNT_ID>:role/fashionhub-snowflakedbt-access-role'
     STORAGE_ALLOWED_LOCATIONS   = ('s3://fashionhub-data-raw/');
 
 -- Vérification de l'intégration
